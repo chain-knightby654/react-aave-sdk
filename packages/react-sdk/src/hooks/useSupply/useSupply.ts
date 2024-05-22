@@ -12,7 +12,7 @@ import { submitTransaction } from "../../utils/sendTransaction";
 
 export const createSupplyTxs = async (
   pool: Pool,
-  data: LPSupplyParamsType
+  data: LPSupplyParamsType,
 ): Promise<EthereumTransactionTypeExtended[]> => {
   const txs: EthereumTransactionTypeExtended[] = await pool.supply(data);
   return txs;
@@ -34,8 +34,10 @@ type SupplyAssetProps = {
  */
 export const useSupply = ({ signer }: Props) => {
   const { poolContract } = useAaveContracts();
-
-  const supplyAsset = async ({ amount, reserve }: SupplyAssetProps): Promise<`0x${string}`[]> => {
+  const supplyAsset = async ({
+    amount,
+    reserve,
+  }: SupplyAssetProps): Promise<`0x${string}`[]> => {
     if (!poolContract) throw new Error("Pool contract not found");
 
     if (!signer.account) throw new Error("Signer account not found");
