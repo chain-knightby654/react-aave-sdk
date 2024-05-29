@@ -1,5 +1,4 @@
 import { Pool, EthereumTransactionTypeExtended } from "@aave/contract-helpers";
-// import { useQuery } from "@tanstack/react-query";
 import {
   LPSignERC20ApprovalType,
   LPSupplyParamsType,
@@ -14,7 +13,6 @@ export const createWithdrawTxs = async (
   pool: Pool,
   data: LPSupplyParamsType,
 ): Promise<EthereumTransactionTypeExtended[]> => {
-  console.log("withdraw");
   const txs: EthereumTransactionTypeExtended[] = await pool.withdraw(data);
   return txs;
 };
@@ -34,7 +32,6 @@ export const useWithdraw = ({ signer }: Props) => {
     amount,
     reserve,
   }: WithdrawAsset): Promise<`0x${string}`[]> => {
-    console.log("amount", amount);
     if (!poolContract) throw new Error("Pool contract not found");
 
     if (!signer.account) throw new Error("Signer account not found");
